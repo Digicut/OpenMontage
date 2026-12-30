@@ -8,7 +8,7 @@ Render the cinematic piece with careful attention to grade, audio dynamics, and 
 
 Read `edit_decisions.render_runtime`. Cinematic work routes to:
 
-- **`render_runtime="remotion"`** — default for video-led trailers using `CinematicRenderer`. Keeps video clips, transitions, and ambient overlays in one React-based pass.
+- **`render_runtime="remotion"`** — default for video-led trailers using `CinematicRenderer`. Keeps video clips and transitions in one React-based pass. `edit_decisions.overlays` are not supported by `CinematicRenderer`; `video_compose` returns a clear error when the list is non-empty.
 - **`render_runtime="hyperframes"`** — for kinetic title cards, HTML/GSAP-driven trailers, launch-reel-style compositions, or explicit Three.js world fly-throughs. See `skills/core/hyperframes.md`. `hyperframes check` must pass before render.
 - **`render_runtime="ffmpeg"`** — simple source-footage concat with no composition.
 
@@ -75,6 +75,8 @@ If Remotion is not in the available render engines, stop and report to the user 
 ### 1. Use Frame Treatment Deliberately
 
 Only use letterbox, 24fps intent, or heavy grading if they help the piece. Do not apply them because the pipeline name says cinematic.
+
+`CinematicRenderer` grades every video cut by default: a CSS filter, a cold colour wash and a vignette. On footage that is already dark or graded, set `tone` and `filter` on the cut in `edit_decisions.cuts`: `"tone": "none"` and `"filter": "none"` leave the clip's own colour, and only the vignette remains. `tone` also takes `cold`, `steel`, `void` or `neutral`, and `filter` any CSS filter.
 
 ### 2. Preserve Audio Dynamics
 
